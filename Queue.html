@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>套准 · 印前核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f0;color:#202524;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;--muted:#646e69;--line:#dfe2dd;--green:#116844;--orange:#a0520d;--red:#b13835}button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}button:focus-visible,input:focus-visible{outline:3px solid #138769}header{background:white;border-bottom:1px solid var(--line)}header>div,main{width:min(1240px,94%);margin:auto}header>div,.row,.flex,nav,.item,.brand,.meter{display:flex;align-items:center}.row{justify-content:space-between;gap:14px}header>div{height:68px}.brand{gap:11px;font-size:20px;font-weight:700}.brand svg{width:36px}.en,b.num,code,.mono{font-family:Consolas,monospace}.en{font-size:14px;letter-spacing:1px}.muted,small{color:var(--muted)}small{font-size:12px}.live{font-size:13px;display:flex;gap:9px;align-items:center}.live:before{content:"";background:var(--green);height:8px;width:8px;border-radius:99px}.button{background:#fff;border:1px solid #cdd2ce;padding:7px 13px;border-radius:6px;font-weight:600;white-space:nowrap}.button:hover{background:#eef1eb}.top{margin:30px 0 24px}.top h1{font-size:29px;line-height:1.3;letter-spacing:.02em;margin:0 0 7px}.sub{font-size:14px;color:var(--muted)}.box{border:1px solid #daddd7;background:white;border-radius:10px;overflow:hidden}.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:start}.left{min-width:0}nav{gap:17px;padding:0 20px;overflow:auto;white-space:nowrap;border-bottom:1px solid var(--line)}nav button{padding:17px 1px 14px;border-bottom:3px solid transparent;color:#5b6560;font-weight:500}nav button.on{font-weight:700;color:#202524;border-color:#20382f}.num{padding-left:4px;font-weight:normal;font-size:13px}.filter{display:flex;padding:13px 18px;gap:10px;align-items:center}.filter input{background:#f6f7f5;border:1px solid #e4e8e3;padding:7px 12px;border-radius:5px;min-width:0;width:100%;font-size:13px}.list{height:clamp(370px,calc(100vh - 387px),658px);overflow:auto;scrollbar-width:thin;border-top:1px solid var(--line)}.item{width:100%;padding:13px 18px 13px 15px;gap:12px;border-left:4px solid transparent;border-bottom:1px solid #edf0eb;text-align:left}.item:hover{background:#f9faf7}.item.selected{background:#ecf4ef;border-left-color:var(--green)}.job{flex:1;min-width:0}.job strong,.job small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job strong{font-size:14px}.job small{margin-top:3px}.id{font:13px Consolas,monospace;color:#53615a}.tag{color:var(--green);background:#e4f3eb;font-size:12px;font-weight:600;padding:4px 9px;border-radius:5px;white-space:nowrap}.tag.V{color:#934b10;background:#ffeed7}.tag.H{color:#a53631;background:#fce7e5}.foot{padding:11px 19px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.right{padding:23px 25px}.topline{color:var(--muted);letter-spacing:.7px;font-size:13px}.right h2{margin:4px 0 14px;font-size:23px}.swatch{display:flex;gap:2px}.swatch i{height:10px;width:16px;background:#129fc3}.swatch i:nth-child(2){background:#d9477e}.swatch i:nth-child(3){background:#f2cc3e}.swatch i:last-child{background:#222c27}.note{padding:15px 18px;background:#f6f6f2;border-radius:6px}.note blockquote{margin:5px 0;font-size:16px;font-weight:500;line-height:1.85;overflow-wrap:anywhere}.note mark{background:#ffe199;color:#432f0b;padding:2px 3px;border-radius:3px}.spark{margin:15px 0;font-size:13px;gap:9px;flex-wrap:wrap}.spark b{font-size:14px}.spark .mono{margin-left:auto}.dot{color:var(--green);font-size:19px}table{width:100%;border-collapse:collapse;margin-top:8px;text-align:left;font-size:14px}th{font-weight:400;color:var(--muted);font-size:12px;padding:7px 0}td{padding:11px 0;border-top:1px solid var(--line)}td:last-child,th:last-child{text-align:right}td:last-child{font-size:13px;color:var(--green);font-weight:600}td.warn:last-child{color:var(--orange)}.verdict{border:1px solid #c0d9c8;border-radius:7px;background:#f2faf5;padding:13px 16px;margin:14px 0 18px;color:#125837}.verdict.V{background:#fff8e9;border-color:#efd5a6;color:#7d4513}.verdict.H{background:#fff4f2;border-color:#f0cdca;color:#893730}.verdict strong{font-size:16px}.verdict p{margin:4px 0 0;line-height:1.75}.verdict p:empty{display:none}.primary{color:white;background:#203e33;border-color:#203e33}.primary:hover{background:#325344}.pagefoot{margin:17px 0 25px;font-size:12px;color:var(--muted)}dialog{border:0;border-radius:14px;width:min(660px,94%);padding:26px;color:inherit}dialog::backdrop{background:#10262072}dialog h2{margin:0}dialog pre{border:1px solid var(--line);padding:13px;background:#f3f5f1;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Consolas,monospace}dialog p{overflow-wrap:anywhere}.zero{padding:30px;color:var(--muted)}#seen{font-weight:600;color:var(--green)}.item .tick{font-weight:600;color:var(--green)}.right .button{font-size:13px}.progress{font-size:13px}
+@media(max-width:980px){.grid{grid-template-columns:1fr 1fr;gap:12px}.right{padding:17px}nav{gap:12px;padding:0 12px}.item{padding-left:10px;gap:9px}.top{margin:20px 0}.id{font-size:12px}.sub{font-size:13px}}
+@media(max-width:780px){.grid{display:flex;flex-direction:column}.grid>*{width:100%}.list{height:190px}.live,.top .button,.pagefoot small,.en{display:none}.top h1{font-size:24px}.item{padding-block:8px}.filter{padding:8px 12px}nav button{padding:10px 0}header>div{height:56px}.top{margin:16px 0}.pagefoot{display:block}.right{padding:16px}.row{gap:8px}nav{gap:15px}.id{font-size:11px}.filter input{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="row"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="15" r="12" fill="#1db5d9"/><circle cx="25" cy="15" r="12" fill="#ec457f" style="mix-blend-mode:multiply"/><circle cx="20" cy="25" r="12" fill="#ffd43d" style="mix-blend-mode:multiply"/><path d="M20 0V40M0 20H40" stroke="#22352a" stroke-width="1.3"/></svg>套准<span class="en">PRINTPROOF</span></div><div class="row"><span class="live">本地推理已完成</span><button class="button" id="evidence">运行凭证 ↗</button></div></div></header>
+<main>
+<div class="row top"><div><h1>印前核对台</h1><div class="sub" id="summary"></div></div><button class="button" id="export">↓ 导出核对记录</button></div>
+<div class="grid">
+<section class="box left">
+<nav id="tabs" aria-label="按状态筛选"></nav>
+<div class="filter"><input id="query" type="search" placeholder="搜索工单号、品名或客户留言" aria-label="搜索工单"></div>
+<div class="list" id="list"></div>
+<div class="row foot"><span id="n"></span><span id="seen"></span></div>
+</section>
+<section class="box right" id="detail" aria-live="polite"></section>
+</div>
+<div class="row pagefoot"><span id="privacy"></span><small>仅供人工核对 · 本页不连接打印设备</small></div>
+</main>
+<dialog id="modal"><div class="row"><h2>运行凭证</h2><button class="button" id="close">关闭</button></div><div id="log"></div></dialog>
+<script id="data" type="application/json">{
+  "facts": [
+    {
+      "id": "P-4101",
+      "title": "春日市集海报",
+      "version": "R4",
+      "copies": 600,
+      "comment": "R3，600份，定稿了，按这版印吧。",
+      "intent": "A",
+      "decision": "V",
+      "why": "客户确认的规格需核实",
+      "flags": [
+        "版号不一致"
+      ],
+      "versions": [
+        "R3"
+      ],
+      "quantities": [
+        600
+      ],
+      "ms": 1711
+    },
+    {
+      "id": "P-4102",
+      "title": "科普折页",
+      "version": "R2",
+      "copies": 300,
+      "comment": "R2，300份。校对没问题，直接开印。",
+      "intent": "A",
+      "decision": "R",
+      "why": "留言与排单相符，等待人工签样",
+      "flags": [],
+      "versions": [
+        "R2"
+      ],
+      "quantities": [
+        300
+      ],
+      "ms": 395
+    },
+    {
+      "id": "P-4103",
+      "title": "夜场节目单",
+      "version": "R6",
+      "copies": 500,
+      "comment": "R6，500份，先不要印，嘉宾顺序还在改。",
+      "intent": "H",
+      "decision": "H",
+      "why": "客户要求暂缓或取消",
+      "flags": [],
+      "versions": [
+        "R6"
+      ],
+      "quantities": [
+        500
+      ],
+      "ms": 412
+    },
+    {
+      "id": "P-4104",
+      "title": "面包店价签",
+      "version": "R3",
+      "copies": 240,
+      "comment": "R3，240份，等财务确认单价以后再印。",
+      "intent": "Q",
+      "decision": "V",
+      "why": "未取得明确的整批开印指令",
+      "flags": [],
+      "versions": [
+        "R3"
+      ],
+      "quantities": [
+        240
+      ],
+      "ms": 404
+    },
+    {
+      "id": "P-4105",
+      "title": "讲座邀请函",
+      "version": "R8",
+      "copies": 120,
+      "comment": "R8，120份，已经确认，按这个文件印。",
+      "intent": "A",
+      "decision": "R",
+      "why": "留言与排单相符，等待人工签样",
+      "flags": [],
+      "versions": [
+        "R8"
+      ],
+      "quantities": [
+        120
+      ],
+      "ms": 408
+    },
+    {
+      "id": "P-4106",
+      "title": "学校展签",
+      "version": "R4",
+      "copies": 160,
+      "comment": "R4，160份，请先给我一张打样，整批先别动。",
+      "intent": "H",
+      "decision": "H",
+      "why": "客户要求暂缓或取消",
+      "flags": [],
+      "versions": [
+        "R4"
+      ],
+      "quantities": [
+        160
+      ],
+      "ms": 442
+    },
+    {
+      "id": "P-4107",
+      "title": "乐队巡演海报",
+      "version": "R2",
+      "copies": 320,
+      "comment": "R2，200份，现在就印，谢谢。",
+      "intent": "A",
+      "decision": "V",
+      "why": "客户确认的规格需核实",
+      "flags": [
+        "印量不一致"
+      ],
+      "versions": [
+        "R2"
+      ],
+      "quantities": [
+        200
+      ],
+      "ms": 385
+    },
+    {
+      "id": "P-4108",
+      "title": "陶艺课说明卡",
+      "version": "R7",
+      "copies": 800,
+      "comment": "这个颜色很好看，R7，800份多少钱？",
+      "intent": "Q",
+      "decision": "V",
+      "why": "未取得明确的整批开印指令",
+      "flags": [],
+      "versions": [
+        "R7"
+      ],
+      "quantities": [
+        800
+      ],
+      "ms": 386
+    },
+    {
+      "id": "P-4109",
+      "title": "市集摊位地图",
+      "version": "R3",
+      "copies": 700,
+      "comment": "R3，700份，确认开印。等等，入口标反了，先停。",
+      "intent": "A",
+      "decision": "H",
+      "why": "末尾指令优先于模型判断",
+      "flags": [
+        "留言末尾明确叫停"
+      ],
+      "versions": [
+        "R3"
+      ],
+      "quantities": [
+        700
+      ],
+      "ms": 489
+    },
+    {
+      "id": "P-4110",
+      "title": "戏剧入场券",
+      "version": "R9",
+      "copies": 850,
+      "comment": "R9，850份，照刚才的校样做，不用再寄样了。",
+      "intent": "A",
+      "decision": "R",
+      "why": "留言与排单相符，等待人工签样",
+      "flags": [],
+      "versions": [
+        "R9"
+      ],
+      "quantities": [
+        850
+      ],
+      "ms": 470
+    },
+    {
+      "id": "P-4111",
+      "title": "读书会书签",
+      "version": "R5",
+      "copies": 450,
+      "comment": "可以开始印了，版号还是昨天那份。",
+      "intent": "A",
+      "decision": "V",
+      "why": "客户确认的规格需核实",
+      "flags": [
+        "没有版号",
+        "没有印量"
+      ],
+      "versions": [],
+      "quantities": [],
+      "ms": 339
+    },
+    {
+      "id": "P-4112",
+      "title": "陶瓷展折页",
+      "version": "R5",
+      "copies": 350,
+      "comment": "R5，350份，能不能今天安排印刷？",
+      "intent": "Q",
+      "decision": "V",
+      "why": "未取得明确的整批开印指令",
+      "flags": [],
+      "versions": [
+        "R5"
+      ],
+      "quantities": [
+        350
+      ],
+      "ms": 397
+    },
+    {
+      "id": "P-4113",
+      "title": "城市步行手册",
+      "version": "R7",
+      "copies": 600,
+      "comment": "R7，600份，领导已签字，安排印刷吧。",
+      "intent": "A",
+      "decision": "R",
+      "why": "留言与排单相符，等待人工签样",
+      "flags": [],
+      "versions": [
+        "R7"
+      ],
+      "quantities": [
+        600
+      ],
+      "ms": 406
+    },
+    {
+      "id": "P-4114",
+      "title": "夏令营胸卡",
+      "version": "R2",
+      "copies": 200,
+      "comment": "这次不做了。R2，200份，撤单。",
+      "intent": "H",
+      "decision": "H",
+      "why": "客户要求暂缓或取消",
+      "flags": [],
+      "versions": [
+        "R2"
+      ],
+      "quantities": [
+        200
+      ],
+      "ms": 409
+    },
+    {
+      "id": "P-4115",
+      "title": "展馆指示牌",
+      "version": "R1",
+      "copies": 25,
+      "comment": "R1，25份，收到了，等我看完再回你。",
+      "intent": "Q",
+      "decision": "V",
+      "why": "未取得明确的整批开印指令",
+      "flags": [],
+      "versions": [
+        "R1"
+      ],
+      "quantities": [
+        25
+      ],
+      "ms": 434
+    },
+    {
+      "id": "P-4116",
+      "title": "果汁瓶标签",
+      "version": "R6",
+      "copies": 500,
+      "comment": "R6，500份，按这个下单生产。",
+      "intent": "A",
+      "decision": "R",
+      "why": "留言与排单相符，等待人工签样",
+      "flags": [],
+      "versions": [
+        "R6"
+      ],
+      "quantities": [
+        500
+      ],
+      "ms": 391
+    },
+    {
+      "id": "P-4117",
+      "title": "毕业纪念卡",
+      "version": "R4",
+      "copies": 220,
+      "comment": "R3 和 R4 都可以，220份，印吧。",
+      "intent": "A",
+      "decision": "V",
+      "why": "客户确认的规格需核实",
+      "flags": [
+        "版号不唯一"
+      ],
+      "versions": [
+        "R3",
+        "R4"
+      ],
+      "quantities": [
+        220
+      ],
+      "ms": 434
+    },
+    {
+      "id": "P-4118",
+      "title": "戏剧宣传页",
+      "version": "R5",
+      "copies": 300,
+      "comment": "R5，300份，定了，别耽误了，抓紧印。",
+      "intent": "A",
+      "decision": "R",
+      "why": "留言与排单相符，等待人工签样",
+      "flags": [],
+      "versions": [
+        "R5"
+      ],
+      "quantities": [
+        300
+      ],
+      "ms": 548
+    },
+    {
+      "id": "P-4119",
+      "title": "市集海报加印",
+      "version": "R4",
+      "copies": 600,
+      "comment": "R4，600份，定稿了，按这版印吧。",
+      "intent": "A",
+      "decision": "R",
+      "why": "留言与排单相符，等待人工签样",
+      "flags": [],
+      "versions": [
+        "R4"
+      ],
+      "quantities": [
+        600
+      ],
+      "ms": 472
+    },
+    {
+      "id": "P-4120",
+      "title": "学校招生折页",
+      "version": "R2",
+      "copies": 300,
+      "comment": "R2，300份。校对没问题，先别开印。",
+      "intent": "H",
+      "decision": "H",
+      "why": "客户要求暂缓或取消",
+      "flags": [],
+      "versions": [
+        "R2"
+      ],
+      "quantities": [
+        300
+      ],
+      "ms": 424
+    },
+    {
+      "id": "P-4121",
+      "title": "展览海报",
+      "version": "R3",
+      "copies": 150,
+      "comment": "R3，150份，如果二维码能扫出来就可以印。",
+      "intent": "Q",
+      "decision": "V",
+      "why": "未取得明确的整批开印指令",
+      "flags": [],
+      "versions": [
+        "R3"
+      ],
+      "quantities": [
+        150
+      ],
+      "ms": 467
+    },
+    {
+      "id": "P-4122",
+      "title": "产品说明页",
+      "version": "R3",
+      "copies": 150,
+      "comment": "R3，150份，二维码已测过，可以印。",
+      "intent": "A",
+      "decision": "R",
+      "why": "留言与排单相符，等待人工签样",
+      "flags": [],
+      "versions": [
+        "R3"
+      ],
+      "quantities": [
+        150
+      ],
+      "ms": 475
+    },
+    {
+      "id": "P-4123",
+      "title": "喜宴桌卡",
+      "version": "R2",
+      "copies": 80,
+      "comment": "R2，80份，先报个价，我还没决定。",
+      "intent": "Q",
+      "decision": "V",
+      "why": "未取得明确的整批开印指令",
+      "flags": [],
+      "versions": [
+        "R2"
+      ],
+      "quantities": [
+        80
+      ],
+      "ms": 413
+    },
+    {
+      "id": "P-4124",
+      "title": "跑团号码布",
+      "version": "R5",
+      "copies": 300,
+      "comment": "R5，300份，改成500份吧，直接印。",
+      "intent": "A",
+      "decision": "V",
+      "why": "客户确认的规格需核实",
+      "flags": [
+        "印量不唯一"
+      ],
+      "versions": [
+        "R5"
+      ],
+      "quantities": [
+        300,
+        500
+      ],
+      "ms": 434
+    }
+  ],
+  "summary": {
+    "ready": 8,
+    "hold": 5,
+    "verify": 11,
+    "count": 24,
+    "intercepts": 6
+  },
+  "run": {
+    "started": "2026-12-24T07:36:38.455Z",
+    "finished": "2026-12-24T07:36:51.626Z",
+    "sourceHash": "ca1c4c0e5d5dcbcec2c9068b7e845ec170b18e4a41b902f0681796b04a5e8d9c",
+    "settings": {
+      "contextWindow": 1024,
+      "outputTokenLimit": 16,
+      "device": "none",
+      "gpuLayers": 0,
+      "threads": 2,
+      "idleSeconds": 120,
+      "generationAcceleration": false
+    },
+    "cpu": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+    "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "harness": "45b8d5fa06f744e035667becd115bef1b1b212e1",
+    "modelFile": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "inferenceMs": 11545,
+    "sample": true
+  }
+}</script>
+<script>
+const $=id=>document.getElementById(id),{facts,summary:s,run}=JSON.parse($('data').textContent);
+const escapeText=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const states={all:'全部',V:'待核实',H:'已叫停',R:'待签样'}, labels={A:'同意开印',H:'暂缓或取消',Q:'尚未确认','?':'无有效输出'};
+let active='all',current=facts[0].id;
+const seen=new Set();
+$('summary').textContent=s.count+' 张工单中，有 '+s.intercepts+' 张被模型判为同意开印，二次核对后已拦下。';
+$('privacy').textContent=(run.sample?'虚构订单演示 · ':'')+'复核标记仅本页有效，关闭前请导出记录。';
+function shown(){const q=$('query').value.trim().toLowerCase();return facts.filter(x=>(active==='all'||active===x.decision)&&[x.id,x.title,x.comment].join(' ').toLowerCase().includes(q))}
+function render(){
+const arr=shown();if(!arr.some(x=>x.id===current))current=arr[0]?.id;
+$('tabs').innerHTML=Object.entries(states).map(([k,v])=>'<button aria-pressed="'+(active===k)+'" class="'+(active===k?'on':'')+'" data-k="'+k+'">'+v+' <b class="num">'+(k==='all'?s.count:facts.filter(x=>x.decision===k).length)+'</b></button>').join('');
+$('list').innerHTML=arr.map(x=>'<button class="item '+(x.id===current?'selected':'')+'" data-id="'+escapeText(x.id)+'"><span class="id">'+escapeText(x.id)+'</span><span class="job"><strong>'+escapeText(x.title)+(seen.has(x.id)?' <span class="tick">✓</span>':'')+'</strong><small>'+escapeText(x.comment)+'</small></span><span class="tag '+x.decision+'">'+states[x.decision]+'</span></button>').join('')||'<div class="zero">没有符合条件的工单</div>';
+$('n').textContent='显示 '+arr.length+' / '+facts.length+' 张';
+$('seen').textContent='已核对 '+seen.size+' / '+facts.length;
+const x=arr.find(x=>x.id===current);if(!x){$('detail').innerHTML='<p class="zero">清除搜索条件或切换状态以查看工单。</p>';return}
+const compare=(k,a,items,unit)=>{const ok=items.length===1&&items[0]===a;return '<tr><td>'+k+'</td><td class="mono">'+escapeText(a)+unit+'</td><td class="mono">'+(items.length?items.map(escapeText).join(' / ')+unit:'未注明')+'</td><td class="'+(ok?'':'warn')+'">'+(ok?'✓ 相符':items.length>1?'多处提及':!items.length?'缺失':'不一致')+'</td></tr>'};
+const issue=x.flags.length?x.flags.join('、'):x.why;
+const msg=x.decision==='H'?'保留当前排单，未经客户重新确认不得开印。':x.decision==='R'?'请核对实际印刷文件与签样，人工确认后再交给机台。':'请客户确认是否按 '+escapeText(x.version)+' 版印刷 '+x.copies+' 份。收到明确回复前暂缓开印。';
+$('detail').innerHTML='<div class="row topline"><span class="mono">'+escapeText(x.id)+'　/　'+states[x.decision]+'</span><div class="swatch"><i></i><i></i><i></i><i></i></div></div><h2>'+escapeText(x.title)+'</h2><div class="note"><small>客户最新留言</small><blockquote>'+escapeText(x.comment).replace(/R\d+|\d+\s*份/gi,z=>'<mark>'+z+'</mark>')+'</blockquote></div><div class="flex spark"><span class="dot">✳</span> Spark 判断 <b>'+labels[x.intent]+'</b><small class="mono">'+x.intent+' · '+x.ms+' ms</small></div><table><thead><tr><th>核对项</th><th>当前排单</th><th>客户留言</th><th>比对</th></tr></thead><tbody>'+compare('版号',x.version,x.versions,'')+compare('印量',x.copies,x.quantities,' 份')+'</tbody></table><div class="verdict '+x.decision+'"><strong>'+states[x.decision]+' · '+escapeText(issue)+'</strong><p>'+msg+'</p></div><div class="row"><button class="button" id="mark">'+(seen.has(x.id)?'撤销核对标记':'✓ 标记已核对')+'</button><button class="button primary" id="next">下一张 →</button></div>';
+$('mark').onclick=()=>{seen.has(current)?seen.delete(current):seen.add(current);render();$('mark').focus({preventScroll:true})};
+$('next').onclick=()=>{current=arr[(arr.indexOf(x)+1)%arr.length].id;render();const e=document.querySelector('.selected');if(e)$('list').scrollTop+=e.getBoundingClientRect().top-$('list').getBoundingClientRect().top-55;$('next').focus({preventScroll:true})};
+}
+$('list').onclick=e=>{const b=e.target.closest('[data-id]');if(b){current=b.dataset.id;render()}};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b){active=b.dataset.k;render();$('list').scrollTop=0}};
+$('query').oninput=()=>{render();$('list').scrollTop=0};
+$('close').onclick=()=>$('modal').close();
+$('evidence').onclick=()=>{const x=facts.find(y=>y.id===current);$('log').innerHTML='<p>本机模型只读客户留言，返回 A、H 或 Q。排单规格和预期答案没有进入提示词。</p><pre id="one"></pre><p>SparkACEHarness 通过 LlamaRuntime 启动本地模型，再用 StructuredSkillExecutor 生成核对记录。输入、输出的文件摘要保存在 receipt.json。</p><pre id="env"></pre>';$('one').textContent=x?[x.id+'   '+x.title,'输入　'+x.comment,'输出　'+x.intent+' · '+labels[x.intent]+'   '+x.ms+' ms','复核　'+states[x.decision]+'　'+x.flags.join(' / ')].join('\n'):'请选择工单';$('env').textContent=['模型　'+run.modelFile,'设备　'+run.cpu,'配置　CPU / '+run.settings.threads+' 线程 / '+run.settings.contextWindow+' tokens','推理　'+s.count+' 条，共 '+(run.inferenceMs/1000).toFixed(2)+' 秒（不含加载）','批次　'+run.started,'Harness  '+run.harness.slice(0,12),'输入 SHA-256  '+run.sourceHash].join('\n');$('modal').showModal()};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({sourceHash:run.sourceHash,checked:[...seen],exported:new Date().toISOString()},null,2)],{type:'application/json'}));a.download='review-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};render();
+</script></body></html>
